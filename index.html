@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Módulos iPhone · Precios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lista de precios de mostrador, directa, para técnicos que ya saben lo que buscan
+   IDEA: la hoja de precios plastificada que cuelga en el local de repuestos, en negro
+   PICTURE: la lista misma, agrupada por modelo, con buscador y filtros arriba
+   COLOUR and TYPE: grafito casi negro, texto hueso, acento verde agua para precios; Archivo + Inter
+   LAYOUT: una columna de 860px, saltos por modelo en fila desplazable, filas precio a la derecha */
+:root{color-scheme:dark;--bg:#0d0e10;--sf:#16181b;--sf2:#1e2125;--ln:#2a2d32;--ink:#f1efe9;--mut:#9a9ea6;--ac:#3fd6b4;--og:#f0c76b;--ol:#8fb4ff;--ic:#c9ccd2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(28px,5vw,56px) 0 18px;border-bottom:1px solid var(--ln)}
+h1{font:800 clamp(32px,6vw,50px)/1.05 Archivo,sans-serif;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0;font-size:16px}
+.sub b{color:var(--ink);font-weight:600}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--ln)}
+.search{width:100%;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px}
+.search:focus,.chip:focus-visible,.jump a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ic);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.jump a{flex:none;color:var(--mut);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:var(--sf);white-space:nowrap}
+.jump a:hover{color:var(--ink)}
+section{padding:22px 0 6px;scroll-margin-top:170px}
+h2{font:700 22px/1.2 Archivo,sans-serif;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+h2 small{font:500 13px Inter,sans-serif;color:var(--mut)}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px 16px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;margin-bottom:8px}
+.q{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:7px;background:var(--sf2);white-space:nowrap}
+.q.or{color:var(--og)}.q.so{color:var(--ol)}.q.in{color:var(--ic)}
+.b{color:var(--mut);font-size:14px}
+.p{font:700 19px Archivo,sans-serif;color:var(--ac);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.empty{color:var(--mut);padding:40px 0;text-align:center;display:none}
+.legend{margin:34px 0 0;padding:22px 0;border-top:1px solid var(--ln);display:grid;gap:14px}
+.legend h3{font:700 18px Archivo,sans-serif;margin:0}
+.legend p{margin:0;color:var(--mut);font-size:15px;max-width:68ch}
+.legend p b{color:var(--ink)}
+footer{color:var(--mut);font-size:13px;padding:18px 0 40px;border-top:1px solid var(--ln)}
+@media(max-width:600px){.row{grid-template-columns:1fr auto;gap:6px 12px}.row .b{grid-column:1;grid-row:2}.row .p{grid-row:1/3;grid-column:2}section{scroll-margin-top:200px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Módulos para iPhone</h1>
+  <p class="sub">Lista de precios para técnicos · <b id="n"></b> referencias, del iPhone X al 17 Pro Max · actualizada el 4 de diciembre de 2026</p>
+</header>
+<div class="tools">
+  <input class="search" id="s" type="search" placeholder="Buscar modelo, ej: 13 pro max" aria-label="Buscar modelo" autocomplete="off">
+  <div class="chips" id="c" role="group" aria-label="Filtrar por calidad"></div>
+  <nav class="jump" id="j" aria-label="Ir a modelo"></nav>
+</div>
+<main id="l"></main>
+<p class="empty" id="e">No hay módulos con ese filtro. Prueba con otro modelo o calidad.</p>
+ </div>
+<script>
+{
+const D=[{"m":"X","q":"Incell HD+","b":"ZY","p":83000},{"m":"XS","q":"Incell HD+","b":"ZY","p":83000},{"m":"XS Max","q":"Soft OLED","b":"JK","p":173000},{"m":"XS Max","q":"Incell HD+","b":"ZY","p":91000},{"m":"8 / SE 2022","q":"LCD","b":"","p":77000},{"m":"8 Plus","q":"LCD","b":"","p":84000},{"m":"11","q":"Original","b":"","p":150000},{"m":"12 / 12 Pro","q":"Soft OLED","b":"X07","p":246000},{"m":"12 / 12 Pro","q":"Incell HD+","b":"ZY","p":97000},{"m":"12 Pro Max","q":"Soft OLED","b":"X07","p":267000},{"m":"12 Pro Max","q":"Soft OLED","b":"ZY","p":286000},{"m":"12 Pro Max","q":"Incell HD+","b":"ZY","p":108000},{"m":"13","q":"Original","b":"","p":348000},{"m":"13","q":"Soft OLED","b":"X07","p":264000},{"m":"13","q":"Incell HD+","b":"ZY","p":98000},{"m":"13 Pro","q":"Original","b":"","p":514000},{"m":"13 Pro","q":"Soft OLED","b":"JK","p":282000},{"m":"13 Pro","q":"Soft OLED","b":"X07","p":282000},{"m":"13 Pro Max","q":"Original","b":"","p":534000},{"m":"13 Pro Max","q":"Soft OLED","b":"X07","p":286000},{"m":"13 Pro Max","q":"Incell HD+","b":"ZY","p":138000},{"m":"14","q":"Soft OLED","b":"X07","p":264000},{"m":"14 Plus","q":"Soft OLED","b":"RJ","p":228000},{"m":"14 Plus","q":"Soft OLED","b":"X07","p":270000},{"m":"14 Plus","q":"Incell FHD","b":"ZY","p":132000},{"m":"14 Pro","q":"Soft OLED","b":"X07","p":294000},{"m":"14 Pro","q":"Soft OLED","b":"HX","p":306000},{"m":"14 Pro Max","q":"Original","b":"","p":720000},{"m":"14 Pro Max","q":"Soft OLED","b":"X07","p":288000},{"m":"14 Pro Max","q":"Incell HD+","b":"ZY","p":139000},{"m":"15","q":"Soft OLED","b":"DD","p":246000},{"m":"15","q":"Soft OLED","b":"X07","p":336000},{"m":"15","q":"Incell HD+","b":"ZY","p":114000},{"m":"15 Pro","q":"Soft OLED","b":"X07","p":330000},{"m":"15 Pro","q":"Incell HD+","b":"ZY","p":130000},{"m":"15 Pro Max","q":"Original","b":"","p":1018000},{"m":"15 Pro Max","q":"Incell HD+","b":"ZY","p":145000},{"m":"16","q":"Soft OLED","b":"DD","p":258000},{"m":"16","q":"Soft OLED","b":"X07","p":288000},{"m":"16","q":"Incell HD+","b":"ZY","p":126000},{"m":"16e","q":"Soft OLED","b":"JK","p":239000},{"m":"16e","q":"Incell HD+","b":"ZY","p":108000},{"m":"16 Plus","q":"Soft OLED","b":"RJ","p":285000},{"m":"16 Plus","q":"Soft OLED","b":"X07","p":306000},{"m":"16 Plus","q":"Incell FHD","b":"ZY","p":158000},{"m":"16 Pro","q":"Soft OLED","b":"RJ","p":372000},{"m":"16 Pro","q":"Soft OLED","b":"X07","p":372000},{"m":"16 Pro","q":"Incell FHD","b":"ZY","p":175000},{"m":"16 Pro Max","q":"Soft OLED","b":"MA PLUS","p":348000},{"m":"16 Pro Max","q":"Soft OLED","b":"RJ","p":420000},{"m":"16 Pro Max","q":"Soft OLED","b":"X07","p":426000},{"m":"16 Pro Max","q":"Incell FHD","b":"ZY","p":200000},{"m":"17","q":"Soft OLED","b":"MA PLUS","p":324000},{"m":"17","q":"Alternativo","b":"JK","p":190000},{"m":"17 Pro","q":"Soft OLED","b":"RJ","p":456000},{"m":"17 Pro","q":"Incell FHD","b":"ZY","p":215000},{"m":"17 Pro Max","q":"Soft OLED","b":"RJ","p":598000},{"m":"17 Pro Max","q":"Incell FHD","b":"ZY","p":243000}];
+const fmt=n=>'$ '+n.toLocaleString('es-CO');
+const cls=q=>q==='Original'?'or':q==='Soft OLED'?'so':'in';
+const grp=q=>q.startsWith('Incell')||q==='LCD'||q==='Alternativo'?'Incell / LCD':q;
+const id=m=>'m-'+m.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const FIL=['Todas','Original','Soft OLED','Incell / LCD'];
+let f='Todas';
+const L=document.getElementById('l'),S=document.getElementById('s'),C=document.getElementById('c'),J=document.getElementById('j'),E=document.getElementById('e');
+document.getElementById('n').textContent=D.length;
+C.innerHTML=FIL.map(x=>`<button class="chip" type="button" aria-pressed="${x===f}">${x}</button>`).join('');
+const draw=()=>{
+  const t=S.value.toLowerCase().replace(/iphone/g,'').replace(/\s+/g,' ').trim();
+  const rows=D.filter(r=>(f==='Todas'||grp(r.q)===f)&&(!t||(r.m+' '+r.q+' '+r.b).toLowerCase().includes(t)));
+  const ms=[...new Set(rows.map(r=>r.m))];
+  L.innerHTML=ms.map(m=>{const rs=rows.filter(r=>r.m===m);
+    return `<section id="${id(m)}"><h2>iPhone ${m}<small>${rs.length} ${rs.length>1?'opciones':'opción'}</small></h2>`+
+    rs.map(r=>`<div class="row"><span class="q ${cls(r.q)}">${r.q}</span><span class="b">${r.b?'Marca '+r.b:''}</span><span class="p">${fmt(r.p)}</span></div>`).join('')+'</section>'}).join('');
+  J.innerHTML=ms.map(m=>`<a href="#${id(m)}">${m}</a>`).join('');
+  E.style.display=rows.length?'none':'block';
+};
+C.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;f=b.textContent;for(const x of C.children)x.setAttribute('aria-pressed',x===b);draw()});
+S.addEventListener('input',draw);
+J.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();const el=document.getElementById(a.getAttribute('href').slice(1));if(el)el.scrollIntoView()});
+draw();
+}
+</script>
+</body>
+</html>
