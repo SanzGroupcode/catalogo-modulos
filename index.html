@@ -21,14 +21,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 header{padding:clamp(26px,5vw,52px) 0 16px}
 h1{font:800 clamp(32px,6vw,48px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-wrap:balance}
 .sub{color:var(--mut);margin:0}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:18px}
-.rule{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ic)}
-.rule b{color:var(--ink);display:block;font:700 16px Archivo,sans-serif;margin-bottom:2px}
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--ln)}
 .search{width:100%;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px}
 .search:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}
-.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--c)}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-top:12px}
 .card h2{font:700 21px/1.2 Archivo,sans-serif;margin:0 0 10px}
 .q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -64,46 +59,38 @@ h1{font:800 clamp(32px,6vw,48px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-wra
 <div class="wrap">
 <header>
   <h1>Módulos para iPhone</h1>
-  <p class="sub">Lista de precios para técnicos · <b id="n"></b> modelos · actualizada el 9 de diciembre de 2026</p>
-  <div class="rules">
-    <div class="rule"><b>Incell: precio por volumen</b>Llevando 3 o más módulos Incell aplica el precio especial.</div>
-    <div class="rule"><b>Pide por WhatsApp</b>Toca "Agregar" en lo que necesitas y envía el pedido armado.</div>
-  </div>
+  <p class="sub">Precios actualizados al 9 de diciembre · Pedidos por WhatsApp 302 470 7930</p>
 </header>
 <div class="tools">
   <input class="search" id="s" type="search" placeholder="Buscar modelo, ej: 13 pro max" aria-label="Buscar modelo" autocomplete="off">
-  <div class="legend"><span style="--c:var(--ic)">Incell</span><span style="--c:var(--ol)">Soft OLED</span><span style="--c:var(--og)">Original</span></div>
 </div>
 <main id="l"></main>
 <p class="empty" id="e">No encontramos ese modelo. Escríbenos por WhatsApp y lo buscamos.</p>
 <section class="war">
   <h3>Garantía de 3 meses</h3>
-  <p>Cubre defectos de fábrica: si la pantalla se apaga o falla sin golpes, se cambia.</p>
-  <p>No cubre pantallas mojadas, partidas, rayadas, con manchas o líneas por presión. Si la pantalla trae sticker de garantía, no debe retirarse ni alterarse. Recomienda vidrio templado a tu cliente.</p>
+  <p>Por defecto de fábrica: si la pantalla se apaga o falla sin golpes, se cambia. No cubre pantallas mojadas, partidas, rayadas o con líneas por presión, ni sticker de garantía retirado. Recomienda vidrio templado a tu cliente.</p>
 </section>
-<p class="foot">Precios en pesos colombianos (COP) por unidad. Sujetos a disponibilidad; confirma existencias por WhatsApp.</p>
+<p class="foot">Precios en pesos colombianos por unidad, sujetos a disponibilidad.</p>
 </div>
 <div class="bar"><div class="in">
-  <div class="sum" id="sum"><b>Sin módulos</b>Agrega lo que necesitas</div>
+  <div class="sum" id="sum"><b>Sin módulos</b>Toca Agregar en lo que necesitas</div>
   <button class="clr" id="clr" type="button" hidden>Vaciar</button>
   <a class="wa off" id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
 </div></div>
 <script>
 {
-const D=[{"m":"X","i":[98000,83000]},{"m":"XS","i":[98000,83000]},{"m":"XS Max","i":[106000,91000],"s":173000},{"m":"8 / SE 2022","i":[92000,77000]},{"m":"8 Plus","i":[99000,84000]},{"m":"11","i":[99000,84000],"o":142000},{"m":"11 Pro","i":[110000,95000]},{"m":"11 Pro Max","i":[114000,99000],"s":184000},{"m":"12 mini","i":[118000,103000],"s":189000,"o":258000},{"m":"12 / 12 Pro","i":[102000,87000],"s":189000,"o":242000},{"m":"12 Pro Max","i":[123000,108000],"s":201000,"o":556000},{"m":"13 mini","i":[118000,103000]},{"m":"13","i":[113000,98000],"s":194000,"o":336000},{"m":"13 Pro","i":[138000,123000],"s":282000,"o":406000},{"m":"13 Pro Max","i":[148000,133000],"s":270000,"o":424000},{"m":"14","i":[130000,115000],"s":222000,"o":304000},{"m":"14 Plus","i":[138000,123000],"s":227000,"o":518000},{"m":"14 Pro","i":[146000,131000],"s":243000,"o":576000},{"m":"14 Pro Max","i":[153000,138000],"s":270000,"o":654000},{"m":"15","i":[129000,114000],"s":243000,"o":456000},{"m":"15 Plus","i":[148000,133000],"s":246000,"o":488000},{"m":"15 Pro","i":[145000,130000],"s":248000,"o":741000},{"m":"15 Pro Max","i":[153000,138000],"s":270000,"o":846000},{"m":"16","i":[141000,126000],"s":256000,"o":573000},{"m":"16e","i":[123000,108000],"s":239000},{"m":"16 Plus","i":[151000,136000],"s":258000,"o":562000},{"m":"16 Pro","i":[160000,145000],"s":306000,"o":886000},{"m":"16 Pro Max","i":[183000,168000],"s":336000,"o":1120000},{"m":"17","i":[151000,136000],"s":267000},{"m":"17 Pro","i":[170000,155000],"s":318000},{"m":"17 Pro Max","i":[224000,209000],"s":396000}];
+const D=[{"m":"X","i":98000},{"m":"XS","i":98000},{"m":"XS Max","i":106000,"s":173000},{"m":"8 / SE 2022","i":92000},{"m":"8 Plus","i":99000},{"m":"11","i":99000,"o":142000},{"m":"11 Pro","i":110000},{"m":"11 Pro Max","i":114000,"s":184000},{"m":"12 mini","i":118000,"s":189000,"o":258000},{"m":"12 / 12 Pro","i":102000,"s":189000,"o":242000},{"m":"12 Pro Max","i":123000,"s":201000,"o":556000},{"m":"13 mini","i":118000},{"m":"13","i":113000,"s":194000,"o":336000},{"m":"13 Pro","i":138000,"s":282000,"o":406000},{"m":"13 Pro Max","i":148000,"s":270000,"o":424000},{"m":"14","i":130000,"s":222000,"o":304000},{"m":"14 Plus","i":138000,"s":227000,"o":518000},{"m":"14 Pro","i":146000,"s":243000,"o":576000},{"m":"14 Pro Max","i":153000,"s":270000,"o":654000},{"m":"15","i":129000,"s":243000,"o":456000},{"m":"15 Plus","i":148000,"s":246000,"o":488000},{"m":"15 Pro","i":145000,"s":248000,"o":741000},{"m":"15 Pro Max","i":153000,"s":270000,"o":846000},{"m":"16","i":141000,"s":256000,"o":573000},{"m":"16e","i":123000,"s":239000},{"m":"16 Plus","i":151000,"s":258000,"o":562000},{"m":"16 Pro","i":160000,"s":306000,"o":886000},{"m":"16 Pro Max","i":183000,"s":336000,"o":1120000},{"m":"17","i":151000,"s":267000},{"m":"17 Pro","i":170000,"s":318000},{"m":"17 Pro Max","i":224000,"s":396000}];
 const WA='573024707930';
 const fmt=n=>'$\u00a0'+n.toLocaleString('es-CO');
 const Q=[['i','Incell','in'],['s','Soft OLED','so'],['o','Original','or']];
 const cart={};
 const L=document.getElementById('l'),S=document.getElementById('s'),E=document.getElementById('e');
-document.getElementById('n').textContent=D.length;
 const key=(m,q)=>m+'|'+q;
-const incN=()=>Object.entries(cart).filter(([k])=>k.endsWith('|i')).reduce((a,[,v])=>a+v,0);
-const unit=(r,q)=>q==='i'?(incN()>=3?r.i[1]:r.i[0]):r[q];
+const unit=(r,q)=>r[q];
 function cell(r,[q,lab,c]){
   if(!r[q])return `<div class="cell na"><span class="ql ${c}">${lab}</span><span class="pr">No disponible</span></div>`;
   const k=key(r.m,q),n=cart[k]||0;
-  const price=q==='i'?`<span class="pr"><small>3+ und</small>${fmt(r.i[1])}</span><span class="alt">1-2 und<b>${fmt(r.i[0])}</b></span>`:`<span class="pr">${fmt(r[q])}</span>`;
+  const price=`<span class="pr">${fmt(r[q])}</span>`;
   const ctl=n?`<button type="button" data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><output>${n}</output><button type="button" data-k="${k}" data-d="1" aria-label="Agregar uno">+</button>`:`<button type="button" class="add" data-k="${k}" data-d="1">Agregar</button>`;
   return `<div class="cell${n?' on':''}"><span class="ql ${c}">${lab}</span>${price}<div class="qty">${ctl}</div></div>`;
 }
