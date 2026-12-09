@@ -7,91 +7,126 @@
 <title>Módulos iPhone · Precios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: lista de precios de mostrador, directa, para técnicos que ya saben lo que buscan
-   IDEA: la hoja de precios plastificada que cuelga en el local de repuestos, en negro
-   PICTURE: la lista misma, agrupada por modelo, con buscador y filtros arriba
-   COLOUR and TYPE: grafito casi negro, texto hueso, acento verde agua para precios; Archivo + Inter
-   LAYOUT: una columna de 860px, saltos por modelo en fila desplazable, filas precio a la derecha */
-:root{color-scheme:dark;--bg:#0d0e10;--sf:#16181b;--sf2:#1e2125;--ln:#2a2d32;--ink:#f1efe9;--mut:#9a9ea6;--ac:#3fd6b4;--og:#f0c76b;--ol:#8fb4ff;--ic:#c9ccd2}
+/* VOICE: lista de mostrador para técnicos, directa y rápida
+   IDEA: la tabla de cotización que el técnico consulta con el cliente al frente
+   PICTURE: cada modelo es una tarjeta con sus tres calidades lado a lado; el pedido se arma tocando precios
+   COLOUR and TYPE: grafito casi negro, texto hueso, verde agua para precios y acciones; Archivo + Inter
+   LAYOUT: columna de 900px, buscador fijo arriba, barra de pedido fija abajo */
+:root{color-scheme:dark;--bg:#0d0e10;--sf:#16181b;--sf2:#1f2226;--ln:#2a2d32;--ink:#f1efe9;--mut:#9a9ea6;--ac:#3fd6b4;--acd:#0f3b31;--og:#f0c76b;--ol:#8fb4ff;--ic:#c9ccd2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
-header{padding:clamp(28px,5vw,56px) 0 18px;border-bottom:1px solid var(--ln)}
-h1{font:800 clamp(32px,6vw,50px)/1.05 Archivo,sans-serif;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
-.sub{color:var(--mut);margin:0;font-size:16px}
-.sub b{color:var(--ink);font-weight:600}
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--ln)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:clamp(26px,5vw,52px) 0 16px}
+h1{font:800 clamp(32px,6vw,48px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mut);margin:0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:18px}
+.rule{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ic)}
+.rule b{color:var(--ink);display:block;font:700 16px Archivo,sans-serif;margin-bottom:2px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--ln)}
 .search{width:100%;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:16px Inter,sans-serif;padding:0 16px}
-.search:focus,.chip:focus-visible,.jump a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ic);font:500 14px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.jump{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
-.jump a{flex:none;color:var(--mut);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;background:var(--sf);white-space:nowrap}
-.jump a:hover{color:var(--ink)}
-section{padding:22px 0 6px;scroll-margin-top:170px}
-h2{font:700 22px/1.2 Archivo,sans-serif;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
-h2 small{font:500 13px Inter,sans-serif;color:var(--mut)}
-.row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px 16px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;margin-bottom:8px}
-.q{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:7px;background:var(--sf2);white-space:nowrap}
-.q.or{color:var(--og)}.q.so{color:var(--ol)}.q.in{color:var(--ic)}
-.b{color:var(--mut);font-size:14px}
-.p{font:700 19px Archivo,sans-serif;color:var(--ac);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
-.pp{display:flex;gap:18px;align-items:center;justify-content:flex-end}.pu{font:600 16px Archivo,sans-serif;color:var(--ic);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.pp small{display:block;font:500 11px Inter,sans-serif;color:var(--mut);text-align:right}
-.note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--sf);border:1px solid var(--ln);color:var(--ic);font-size:15px}.note b{color:var(--ac)}
+.search:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--c)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-top:12px}
+.card h2{font:700 21px/1.2 Archivo,sans-serif;margin:0 0 10px}
+.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cell{background:var(--sf2);border:1px solid transparent;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.cell.on{border-color:var(--ac);background:var(--acd)}
+.cell.na{opacity:.45}
+.ql{font:600 13px Inter,sans-serif}
+.ql.in{color:var(--ic)}.ql.so{color:var(--ol)}.ql.or{color:var(--og)}
+.pr{font:700 clamp(16px,2.6vw,20px) Archivo,sans-serif;color:var(--ac);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr small{display:block;font:500 11px Inter,sans-serif;color:var(--mut)}
+.alt{font-size:12px;color:var(--mut);line-height:1.3}.alt b{display:block;color:var(--ic);font-weight:600;white-space:nowrap}
+.na .pr{color:var(--mut);font:500 13px Inter,sans-serif;white-space:normal}
+.qty{margin-top:auto;display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:700 18px Inter,sans-serif;cursor:pointer}
+.qty .add{width:100%;font:600 14px Inter,sans-serif;background:var(--bg)}
+.qty output{flex:1;text-align:center;font:700 16px Archivo,sans-serif}
 .empty{color:var(--mut);padding:40px 0;text-align:center;display:none}
-.legend{margin:34px 0 0;padding:22px 0;border-top:1px solid var(--ln);display:grid;gap:14px}
-.legend h3{font:700 18px Archivo,sans-serif;margin:0}
-.legend p{margin:0;color:var(--mut);font-size:15px;max-width:68ch}
-.legend p b{color:var(--ink)}
-footer{color:var(--mut);font-size:13px;padding:18px 0 40px;border-top:1px solid var(--ln)}
-@media(max-width:600px){.pp{gap:12px}.p{font-size:17px}.row{grid-template-columns:1fr auto;gap:6px 12px}.row .b{grid-column:1;grid-row:2}.row .p{grid-row:1/3;grid-column:2}section{scroll-margin-top:200px}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.war{margin:30px 0 10px;padding:18px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}
+.war h3{font:700 19px Archivo,sans-serif;margin:0 0 6px}
+.war p{margin:6px 0 0;color:var(--ic);font-size:15px;max-width:70ch}
+.foot{color:var(--mut);font-size:13px;padding:12px 0 24px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#0a0b0d;border-top:1px solid var(--ln);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.sum{flex:1;font-size:14px;color:var(--mut);line-height:1.3}
+.sum b{display:block;color:var(--ink);font:700 18px Archivo,sans-serif;white-space:nowrap}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--ac);color:#06231c;font:700 16px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.wa.off{background:var(--sf2);color:var(--mut);pointer-events:none}
+.clr{min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:none;color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer}
+@media(max-width:560px){.q3{gap:6px}.cell{padding:8px}.qty{gap:2px}.qty button:not(.add){width:30px}.card{padding:12px}.clr{padding:0 10px}.wa{padding:0 14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>Módulos para iPhone</h1>
-  <p class="sub">Lista de precios para técnicos · <b id="n"></b> referencias, del iPhone X al 17 Pro Max · actualizada el 4 de diciembre de 2026</p>
-  <p class="note">Incell y LCD: llevando <b>3 unidades o más</b> aplica el precio especial. Original y Soft OLED: precio único.</p>
+  <p class="sub">Lista de precios para técnicos · <b id="n"></b> modelos · actualizada el 9 de diciembre de 2026</p>
+  <div class="rules">
+    <div class="rule"><b>Incell: precio por volumen</b>Llevando 3 o más módulos Incell aplica el precio especial.</div>
+    <div class="rule"><b>Pide por WhatsApp</b>Toca "Agregar" en lo que necesitas y envía el pedido armado.</div>
+  </div>
 </header>
 <div class="tools">
   <input class="search" id="s" type="search" placeholder="Buscar modelo, ej: 13 pro max" aria-label="Buscar modelo" autocomplete="off">
-  <div class="chips" id="c" role="group" aria-label="Filtrar por calidad"></div>
-  <nav class="jump" id="j" aria-label="Ir a modelo"></nav>
+  <div class="legend"><span style="--c:var(--ic)">Incell</span><span style="--c:var(--ol)">Soft OLED</span><span style="--c:var(--og)">Original</span></div>
 </div>
 <main id="l"></main>
-<p class="empty" id="e">No hay módulos con ese filtro. Prueba con otro modelo o calidad.</p>
- </div>
+<p class="empty" id="e">No encontramos ese modelo. Escríbenos por WhatsApp y lo buscamos.</p>
+<section class="war">
+  <h3>Garantía de 3 meses</h3>
+  <p>Cubre defectos de fábrica: si la pantalla se apaga o falla sin golpes, se cambia.</p>
+  <p>No cubre pantallas mojadas, partidas, rayadas, con manchas o líneas por presión. Si la pantalla trae sticker de garantía, no debe retirarse ni alterarse. Recomienda vidrio templado a tu cliente.</p>
+</section>
+<p class="foot">Precios en pesos colombianos (COP) por unidad. Sujetos a disponibilidad; confirma existencias por WhatsApp.</p>
+</div>
+<div class="bar"><div class="in">
+  <div class="sum" id="sum"><b>Sin módulos</b>Agrega lo que necesitas</div>
+  <button class="clr" id="clr" type="button" hidden>Vaciar</button>
+  <a class="wa off" id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+</div></div>
 <script>
 {
-const D=[{"m":"X","q":"Incell HD+","b":"ZY","p":83000,"u":98000},{"m":"XS","q":"Incell HD+","b":"ZY","p":83000,"u":98000},{"m":"XS Max","q":"Soft OLED","b":"JK","p":173000},{"m":"XS Max","q":"Incell HD+","b":"ZY","p":91000,"u":106000},{"m":"8 / SE 2022","q":"LCD","b":"","p":77000,"u":92000},{"m":"8 Plus","q":"LCD","b":"","p":84000,"u":99000},{"m":"11","q":"Original","b":"","p":150000},{"m":"12 / 12 Pro","q":"Soft OLED","b":"X07","p":246000},{"m":"12 / 12 Pro","q":"Incell HD+","b":"ZY","p":97000,"u":112000},{"m":"12 Pro Max","q":"Soft OLED","b":"X07","p":267000},{"m":"12 Pro Max","q":"Soft OLED","b":"ZY","p":286000},{"m":"12 Pro Max","q":"Incell HD+","b":"ZY","p":108000,"u":123000},{"m":"13","q":"Original","b":"","p":348000},{"m":"13","q":"Soft OLED","b":"X07","p":264000},{"m":"13","q":"Incell HD+","b":"ZY","p":98000,"u":113000},{"m":"13 Pro","q":"Original","b":"","p":514000},{"m":"13 Pro","q":"Soft OLED","b":"JK","p":282000},{"m":"13 Pro","q":"Soft OLED","b":"X07","p":282000},{"m":"13 Pro Max","q":"Original","b":"","p":534000},{"m":"13 Pro Max","q":"Soft OLED","b":"X07","p":286000},{"m":"13 Pro Max","q":"Incell HD+","b":"ZY","p":138000,"u":153000},{"m":"14","q":"Soft OLED","b":"X07","p":264000},{"m":"14 Plus","q":"Soft OLED","b":"RJ","p":228000},{"m":"14 Plus","q":"Soft OLED","b":"X07","p":270000},{"m":"14 Plus","q":"Incell FHD","b":"ZY","p":132000,"u":147000},{"m":"14 Pro","q":"Soft OLED","b":"X07","p":294000},{"m":"14 Pro","q":"Soft OLED","b":"HX","p":306000},{"m":"14 Pro Max","q":"Original","b":"","p":720000},{"m":"14 Pro Max","q":"Soft OLED","b":"X07","p":288000},{"m":"14 Pro Max","q":"Incell HD+","b":"ZY","p":139000,"u":154000},{"m":"15","q":"Soft OLED","b":"DD","p":246000},{"m":"15","q":"Soft OLED","b":"X07","p":336000},{"m":"15","q":"Incell HD+","b":"ZY","p":114000,"u":129000},{"m":"15 Pro","q":"Soft OLED","b":"X07","p":330000},{"m":"15 Pro","q":"Incell HD+","b":"ZY","p":130000,"u":145000},{"m":"15 Pro Max","q":"Original","b":"","p":1018000},{"m":"15 Pro Max","q":"Incell HD+","b":"ZY","p":145000,"u":160000},{"m":"16","q":"Soft OLED","b":"DD","p":258000},{"m":"16","q":"Soft OLED","b":"X07","p":288000},{"m":"16","q":"Incell HD+","b":"ZY","p":126000,"u":141000},{"m":"16e","q":"Soft OLED","b":"JK","p":239000},{"m":"16e","q":"Incell HD+","b":"ZY","p":108000,"u":123000},{"m":"16 Plus","q":"Soft OLED","b":"RJ","p":285000},{"m":"16 Plus","q":"Soft OLED","b":"X07","p":306000},{"m":"16 Plus","q":"Incell FHD","b":"ZY","p":158000,"u":173000},{"m":"16 Pro","q":"Soft OLED","b":"RJ","p":372000},{"m":"16 Pro","q":"Soft OLED","b":"X07","p":372000},{"m":"16 Pro","q":"Incell FHD","b":"ZY","p":175000,"u":190000},{"m":"16 Pro Max","q":"Soft OLED","b":"MA PLUS","p":348000},{"m":"16 Pro Max","q":"Soft OLED","b":"RJ","p":420000},{"m":"16 Pro Max","q":"Soft OLED","b":"X07","p":426000},{"m":"16 Pro Max","q":"Incell FHD","b":"ZY","p":200000,"u":215000},{"m":"17","q":"Soft OLED","b":"MA PLUS","p":324000},{"m":"17","q":"Alternativo","b":"JK","p":190000,"u":205000},{"m":"17 Pro","q":"Soft OLED","b":"RJ","p":456000},{"m":"17 Pro","q":"Incell FHD","b":"ZY","p":215000,"u":230000},{"m":"17 Pro Max","q":"Soft OLED","b":"RJ","p":598000},{"m":"17 Pro Max","q":"Incell FHD","b":"ZY","p":243000,"u":258000}];
-const fmt=n=>'$ '+n.toLocaleString('es-CO');
-const cls=q=>q==='Original'?'or':q==='Soft OLED'?'so':'in';
-const grp=q=>q.startsWith('Incell')||q==='LCD'||q==='Alternativo'?'Incell / LCD':q;
-const id=m=>'m-'+m.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const FIL=['Todas','Original','Soft OLED','Incell / LCD'];
-let f='Todas';
-const L=document.getElementById('l'),S=document.getElementById('s'),C=document.getElementById('c'),J=document.getElementById('j'),E=document.getElementById('e');
+const D=[{"m":"X","i":[98000,83000]},{"m":"XS","i":[98000,83000]},{"m":"XS Max","i":[106000,91000],"s":173000},{"m":"8 / SE 2022","i":[92000,77000]},{"m":"8 Plus","i":[99000,84000]},{"m":"11","i":[99000,84000],"o":142000},{"m":"11 Pro","i":[110000,95000]},{"m":"11 Pro Max","i":[114000,99000],"s":184000},{"m":"12 mini","i":[118000,103000],"s":189000,"o":258000},{"m":"12 / 12 Pro","i":[102000,87000],"s":189000,"o":242000},{"m":"12 Pro Max","i":[123000,108000],"s":201000,"o":556000},{"m":"13 mini","i":[118000,103000]},{"m":"13","i":[113000,98000],"s":194000,"o":336000},{"m":"13 Pro","i":[138000,123000],"s":282000,"o":406000},{"m":"13 Pro Max","i":[148000,133000],"s":270000,"o":424000},{"m":"14","i":[130000,115000],"s":222000,"o":304000},{"m":"14 Plus","i":[138000,123000],"s":227000,"o":518000},{"m":"14 Pro","i":[146000,131000],"s":243000,"o":576000},{"m":"14 Pro Max","i":[153000,138000],"s":270000,"o":654000},{"m":"15","i":[129000,114000],"s":243000,"o":456000},{"m":"15 Plus","i":[148000,133000],"s":246000,"o":488000},{"m":"15 Pro","i":[145000,130000],"s":248000,"o":741000},{"m":"15 Pro Max","i":[153000,138000],"s":270000,"o":846000},{"m":"16","i":[141000,126000],"s":256000,"o":573000},{"m":"16e","i":[123000,108000],"s":239000},{"m":"16 Plus","i":[151000,136000],"s":258000,"o":562000},{"m":"16 Pro","i":[160000,145000],"s":306000,"o":886000},{"m":"16 Pro Max","i":[183000,168000],"s":336000,"o":1120000},{"m":"17","i":[151000,136000],"s":267000},{"m":"17 Pro","i":[170000,155000],"s":318000},{"m":"17 Pro Max","i":[224000,209000],"s":396000}];
+const WA='573024707930';
+const fmt=n=>'$\u00a0'+n.toLocaleString('es-CO');
+const Q=[['i','Incell','in'],['s','Soft OLED','so'],['o','Original','or']];
+const cart={};
+const L=document.getElementById('l'),S=document.getElementById('s'),E=document.getElementById('e');
 document.getElementById('n').textContent=D.length;
-C.innerHTML=FIL.map(x=>`<button class="chip" type="button" aria-pressed="${x===f}">${x}</button>`).join('');
-const draw=()=>{
+const key=(m,q)=>m+'|'+q;
+const incN=()=>Object.entries(cart).filter(([k])=>k.endsWith('|i')).reduce((a,[,v])=>a+v,0);
+const unit=(r,q)=>q==='i'?(incN()>=3?r.i[1]:r.i[0]):r[q];
+function cell(r,[q,lab,c]){
+  if(!r[q])return `<div class="cell na"><span class="ql ${c}">${lab}</span><span class="pr">No disponible</span></div>`;
+  const k=key(r.m,q),n=cart[k]||0;
+  const price=q==='i'?`<span class="pr"><small>3+ und</small>${fmt(r.i[1])}</span><span class="alt">1-2 und<b>${fmt(r.i[0])}</b></span>`:`<span class="pr">${fmt(r[q])}</span>`;
+  const ctl=n?`<button type="button" data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><output>${n}</output><button type="button" data-k="${k}" data-d="1" aria-label="Agregar uno">+</button>`:`<button type="button" class="add" data-k="${k}" data-d="1">Agregar</button>`;
+  return `<div class="cell${n?' on':''}"><span class="ql ${c}">${lab}</span>${price}<div class="qty">${ctl}</div></div>`;
+}
+function draw(){
   const t=S.value.toLowerCase().replace(/iphone/g,'').replace(/\s+/g,' ').trim();
-  const rows=D.filter(r=>(f==='Todas'||grp(r.q)===f)&&(!t||(r.m+' '+r.q+' '+r.b).toLowerCase().includes(t)));
-  const ms=[...new Set(rows.map(r=>r.m))];
-  L.innerHTML=ms.map(m=>{const rs=rows.filter(r=>r.m===m);
-    return `<section id="${id(m)}"><h2>iPhone ${m}<small>${rs.length} ${rs.length>1?'opciones':'opción'}</small></h2>`+
-    rs.map(r=>`<div class="row"><span class="q ${cls(r.q)}">${r.q}</span><span class="b">${r.b?'Marca '+r.b:''}</span>${r.u?`<span class="pp"><span class="pu"><small>1-2 und</small>${fmt(r.u)}</span><span class="p"><small>3+ und</small>${fmt(r.p)}</span></span>`:`<span class="p">${fmt(r.p)}</span>`}</div>`).join('')+'</section>'}).join('');
-  J.innerHTML=ms.map(m=>`<a href="#${id(m)}">${m}</a>`).join('');
+  const rows=D.filter(r=>!t||r.m.toLowerCase().includes(t));
+  L.innerHTML=rows.map(r=>`<article class="card"><h2>iPhone ${r.m}</h2><div class="q3">${Q.map(x=>cell(r,x)).join('')}</div></article>`).join('');
   E.style.display=rows.length?'none':'block';
-};
-C.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;f=b.textContent;for(const x of C.children)x.setAttribute('aria-pressed',x===b);draw()});
+}
+function bar(){
+  const items=Object.entries(cart);
+  const sum=document.getElementById('sum'),wa=document.getElementById('wa'),clr=document.getElementById('clr');
+  if(!items.length){sum.innerHTML='<b>Sin módulos</b>Agrega lo que necesitas';wa.classList.add('off');wa.href='#';clr.hidden=true;return}
+  let tot=0,u=0;const lines=items.map(([k,n])=>{const[m,q]=k.split('|');const r=D.find(x=>x.m===m);const p=unit(r,q);tot+=p*n;u+=n;
+    return `• ${n} x iPhone ${m} ${Q.find(x=>x[0]===q)[1]}: ${fmt(p)} c/u`});
+  sum.innerHTML=`<b>${fmt(tot)}</b>${u} módulo${u>1?'s':''}`;
+  const msg=`Hola, quiero hacer este pedido:\n${lines.join('\n')}\nTotal: ${fmt(tot)}`;
+  wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);wa.classList.remove('off');clr.hidden=false;
+}
+L.addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;cart[k]=(cart[k]||0)+Number(b.dataset.d);if(cart[k]<=0)delete cart[k];draw();bar()});
+document.getElementById('clr').addEventListener('click',()=>{for(const k in cart)delete cart[k];draw();bar()});
 S.addEventListener('input',draw);
-J.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();const el=document.getElementById(a.getAttribute('href').slice(1));if(el)el.scrollIntoView()});
-draw();
+draw();bar();
 }
 </script>
 </body>
